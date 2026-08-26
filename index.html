@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- ===== SEO DASAR, silakan edit sesuai kebutuhan ===== -->
+    <title>Galih Ramadhan | Informatics Student & Web Developer</title>
+    <meta
+      name="description"
+      content="Portofolio Galih Ramadhan, mahasiswa Informatika Universitas Gunadarma yang fokus pada Web Development, Full Stack, dan Backend Development. Sedang mencari kesempatan magang."
+    />
+    <meta name="author" content="Galih Ramadhan" />
+    <meta name="theme-color" content="#0b1120" />
+
+    <!-- Open Graph (untuk preview saat link dibagikan) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Galih Ramadhan | Informatics Student & Web Developer" />
+    <meta
+      property="og:description"
+      content="Mahasiswa Informatika dengan minat pada Web Development & Backend. Lihat project dan skill saya."
+    />
+    <!-- TODO: ganti dengan URL domain Vercel kamu setelah deploy -->
+    <meta property="og:url" content="https://galihramadhan.vercel.app" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Font: Inter (teks) + JetBrains Mono (aksen kode) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Cegah "flash" tema terang saat halaman pertama dimuat -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var isLight = saved === 'light';
+          document.documentElement.classList.toggle('dark', !isLight);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

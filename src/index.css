@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+
+/* Dark mode berbasis class (.dark pada <html>), bukan preferensi OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+ *  DESIGN TOKENS
+ *  Ganti nilai --color-accent-* di bawah untuk mengubah warna aksen situs
+ *  (default: teal). Contoh alternatif: ungu #a78bfa, biru #60a5fa.
+ * -------------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-accent-50: #eefdfb;
+  --color-accent-100: #ccfbf1;
+  --color-accent-200: #99f6e4;
+  --color-accent-300: #5eead4;
+  --color-accent-400: #2dd4bf;
+  --color-accent-500: #14b8a6;
+  --color-accent-600: #0d9488;
+  --color-accent-700: #0f766e;
+
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+  --color-ink-950: #0b1120;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Ruang agar section tidak tertutup navbar sticky saat di-scroll. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-ink-700 antialiased;
+    @apply dark:bg-ink-950 dark:text-ink-300;
+    font-family: var(--font-sans);
+  }
+
+  /* Hormati preferensi pengguna yang mematikan animasi. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  ::selection {
+    @apply bg-accent-400/30 text-ink-900 dark:text-white;
+  }
+
+  /* Scrollbar tipis yang menyatu dengan tema. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-100 dark:bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-300 dark:bg-ink-700;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-400 dark:bg-ink-600;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-500;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ *  ANIMASI REVEAL SAAT SCROLL
+ *  Elemen dengan .reveal mulai transparan & sedikit turun, lalu naik halus
+ *  ketika masuk viewport (class .is-visible ditambahkan oleh useReveal).
+ * -------------------------------------------------------------------------- */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------------------------------------------------------------------
+   *  Transisi bersama untuk kartu Skills & Projects.
+   *
+   *  Kurva sengaja dibuat berangkat pelan lalu melandai panjang. Easing yang
+   *  langsung melesat di awal (ease-out tajam) justru terbaca sebagai
+   *  "lompat lalu berhenti", itu yang bikin hover terasa kaku.
+   *
+   *  Durasi juga dibuat asimetris: masuk 420ms (responsif terhadap kursor),
+   *  keluar 700ms (mengendap perlahan), ini yang paling terasa mewah.
+   * --------------------------------------------------------------------- */
+  /*  PENTING: Tailwind v4 menulis `-translate-y-1` dan `scale-*` sebagai
+   *  properti CSS `translate` dan `scale` yang berdiri sendiri, BUKAN lagi
+   *  `transform`. Kalau daftar transition-property hanya berisi `transform`,
+   *  gerakan naik & membesarnya terjadi seketika tanpa animasi (inilah yang
+   *  bikin hover terasa kaku). Jadi keduanya wajib disebut eksplisit. */
+  .card-hover {
+    transition-property:
+      translate, scale, transform, box-shadow, border-color, background-color;
+    transition-duration: 700ms; /* saat kursor pergi */
+    transition-timing-function: cubic-bezier(0.4, 0.2, 0.2, 1);
+    will-change: translate, scale;
+    backface-visibility: hidden; /* cegah teks bergetar saat kartu menskala */
+  }
+
+  .card-hover:hover {
+    transition-duration: 420ms; /* saat kursor datang */
+  }
+
+  /* Elemen di dalam kartu (ikon, badge, judul) mengikuti irama yang sama. */
+  .card-hover-child {
+    transition-property:
+      translate, scale, transform, color, border-color, background-color;
+    transition-duration: 700ms;
+    transition-timing-function: cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
+
+  .group:hover .card-hover-child,
+  .group\/card:hover .card-hover-child {
+    transition-duration: 420ms;
+  }
+
+  /* Grid halus sebagai latar hero. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(148 163 184 / 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.12) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+}
