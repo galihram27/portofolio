@@ -191,7 +191,7 @@ export const projects = [
       id: 'Aplikasi web full stack untuk pemesanan kue custom secara online pada UMKM, mencakup perancangan basis data, backend API, dan antarmuka pengguna yang responsif.',
       en: 'A full stack web application for ordering custom cakes online at a small business, covering database design, the backend API, and a responsive user interface.',
     },
-    image: '/projects/talitacakes.png',
+    image: '/projects/talitacakes.jpg',
     imageAlt: {
       id: "Screenshot halaman utama Sistem Pemesanan Talita's Cake & Cupcakes",
       en: "Screenshot of the Talita's Cake & Cupcakes ordering system homepage",
