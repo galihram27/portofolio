@@ -155,3 +155,71 @@
     mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
   }
 }
+
+/* --------------------------------------------------------------------------
+ *  TAMPILAN CETAK / EKSPOR PDF
+ *  Dipakai saat halaman dicetak (Ctrl+P) atau di-render jadi PDF.
+ *  Tujuannya: buang elemen navigasi, rapatkan jarak antar section, dan
+ *  pastikan tidak ada kartu yang terbelah di pergantian halaman.
+ * -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+
+  /* Navbar sticky dan skip-link tidak ada gunanya di atas kertas. */
+  header,
+  a[href='#home'].sr-only {
+    display: none !important;
+  }
+
+  /* Dekorasi latar (grid + cahaya) hanya menghabiskan tinta. */
+  .bg-grid,
+  .bg-grid + div {
+    display: none !important;
+  }
+
+  /* Hero tidak perlu setinggi layar penuh. */
+  section#home {
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  section {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  /* Elemen animasi reveal harus terlihat, bukan menunggu di-scroll. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Jangan biarkan kartu terpotong di pergantian halaman. */
+  article,
+  .card-hover,
+  section > div > div {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* Judul section mulai di halaman baru agar struktur tetap terbaca. */
+  section#skills,
+  section#projects {
+    break-before: auto;
+  }
+}

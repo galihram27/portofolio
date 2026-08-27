@@ -10,6 +10,12 @@ const LanguageContext = createContext(null)
 function getInitialLanguage() {
   if (typeof window === 'undefined') return DEFAULT_LANGUAGE
 
+  // Paksa bahasa lewat URL: ?lang=id atau ?lang=en
+  // Dipakai saat mengekspor PDF, dan berguna kalau ingin membagikan tautan
+  // langsung dalam bahasa tertentu.
+  const forced = new URLSearchParams(window.location.search).get('lang')
+  if (LANGUAGES.includes(forced)) return forced
+
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (LANGUAGES.includes(saved)) return saved

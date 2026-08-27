@@ -4,6 +4,13 @@ const STORAGE_KEY = 'theme'
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'dark'
+
+  // Paksa tema lewat URL: ?theme=light atau ?theme=dark
+  // Dipakai saat mengekspor PDF (mode terang) dan berguna kalau ingin
+  // membagikan tautan dengan tampilan tertentu.
+  const forced = new URLSearchParams(window.location.search).get('theme')
+  if (forced === 'light' || forced === 'dark') return forced
+
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'light' || saved === 'dark') return saved
